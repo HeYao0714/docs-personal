@@ -63,6 +63,9 @@ flowchart TD
   H --> I["retracted_reqs 重新入队<br/>_add_request_to_queue(is_retracted=True)"]
   I --> Z
 
+
+
+
 ## test_npu_retraction_policy.py 详解
 文件： test_npu_retraction_policy.py
 
@@ -78,6 +81,9 @@ os.environ["SGLANG_MAMBA_SSM_DTYPE"] = "bfloat16"
 
 L20 ：被选模型 Qwen3.5-9B 含线性注意力/SSM 结构，需在启动前指定 SSM 状态 dtype。这是 导入期副作用 ，必须在`popen_launch_server` 之前生效。
 
+
+
+
 ### 3. 公共基类 BaseRetractionTest（L23-L55）
 成员	作用
 model = QWEN3_5_9B_WEIGHTS_PATH	来自 test_ascend_utils.py，即 .../Qwen/Qwen3.5-9B
@@ -88,6 +94,9 @@ tearDownClass	kill_process_tree 并关闭日志句柄
 _read_logs	flush 后重新打开文件读取（不 close 原句柄），保证后台 dump 线程仍能继续写
 
 设计要点：基类只负责"起服务 + 抓日志"，具体启动参数和断言交给两个子类。
+
+
+
 
 ### 4. TestRetractionPolicyLength（L58-L185）—— 默认策略
 目标 ：KV 满时，`length` 策略优先撤回"输出短、输入长"的请求。
@@ -114,6 +123,9 @@ _read_logs	flush 后重新打开文件读取（不 close 原句柄），保证�
 1. 日志含`"KV cache pool is full. Retract requests."` —— 证明 真的发生了撤回 （否则测试没意义）
 2. 两条输出都含`"Paris"` —— 证明撤回后 重跑结果正确
 3. `long.retractions > short.retractions` —— 证明`length` 策略方向正确
+
+
+
 ### 5. TestRetractionPolicyPriority（L188-L321）—— 优先级策略
 目标 ：`priority` 策略下，KV 满时优先撤回 低优先级 请求。
 
