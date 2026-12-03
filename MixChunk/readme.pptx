@@ -1,9 +1,0 @@
-flowchart TD
-    S[启动: --enable-mixed-chunk<br/>--chunked-prefill-size 小值 如128] --> Q{负载形态}
-    Q -- 纯冷 prefill 一次性打入 --> N[永不触发 mixed]
-    Q -- 并发 decode + 持续到达的长 prefill --> Y[进入 mix_with_running]
-    Y --> V1[精度: GSM8K / MMLU vs 基线]
-    Y --> V2[正确性: 输出与关闭 flag 一致, 无崩溃]
-    Y --> V3[观测: forward_mode = MIXED 出现<br/>或 decode ITL 在长 prefill 期间不出现尖刺]
-    Y --> V4[内存: SGLANG_ENABLE_STRICT_MEM_CHECK_DURING_BUSY=1]
-    Y --> V5[组合矩阵: spec / dp-attn / overlap 开-关<br/>radix 开-关 / mem-fraction 压低压出 KV 不够分支]
