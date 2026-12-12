@@ -1,0 +1,14 @@
+python3 -m sglang.bench_serving \
+  --backend sglang \
+  --host 61.47.19.68 \
+  --port 9903 \
+  --model /home/weights/MiMo-V2-Flash-w8a8-all-0512 \
+  --dataset-path /home/z00937177/test_file/ShareGPT_V3_unfiltered_cleaned_split.json \
+  --dataset-name random \
+  --tokenize-prompt \
+  --random-input-len 16000 \
+  --random-output-len 1 \
+  --request-rate 0.4 \
+  --random-range-ratio 1 \
+  --num-prompts 128 \
+  --max-concurrency 64 \
