@@ -1,44 +1,29 @@
-test_npu_qwen3_1_7b_gptq_int8.py
-test_npu_return_indexer_topk_deepseek_v4.py
-test_npu_hicache_storage_file_backend.py
-test_npu_hicache_variants.py
-test_npu_hicache_storage_runtime_attach_detach.py
-test_npu_hicache_mla.py
-test_npu_pd_disaggregation.py
-test_npu_glm4_7_flash_1p_aime25.py
-test_npu_qwen3_next_80b_w8a8_2p_in6k_out1k5_bs16_aime25.py
-test_npu_qwen3_5_35b_a3b_bf16_2p_gpqa.py
-test_npu_qwen3_vl_8b_bf16_2p_gsm8k.py
-test_npu_qwen3_vl_30b_a3b_bf16_2p_aime.py
-test_npu_glm4_7_flash_bf16_4p_gpqa.py
-test_npu_hicache_mha.py
-test_npu_mla_fia_w8a8int8.py
-test_npu_hicache_mla.py
-test_npu_eplb_min_rebalancing_utilization_threshold.py
-test_npu_pd_disaggregation.py
-test_npu_glm5_1_w4a8_1p1d_32p_in64k_out1k_50ms.py
-test_npu_glm5_1_w4a8_1p1d_32p_in64k_out1k_50ms_aime26.py
-test_npu_deepseek_v4_flash_w8a8_1p1d_16p_in8k_out1k_50ms.py
-test_npu_lora_update.py
-test_npu_qwen3_vl_reranker_2b.py
-test_npu_lora_radix_cache.py
-test_npu_weight_checker_e2e.py
-test_npu_hicache.py
-test_npu_multimodal_chat_completions.py
-test_npu_hierarchical_cache_ttft_mha.py
-test_npu_tracing_disaggregation.py
-test_npu_offload_modes.py
-test_npu_vlm_input_format.py
-test_npu_enable_offload_kvcache.py
-test_npu_enable_offload_kvcache_cached_tokens.py
-test_npu_hierarchical_cache_mla.py
-test_npu_pd_disaggregation_optimistic.py
-test_npu_disaggregation_pp.py
-test_npu_qwen3_5_35b_a3b_bf16_2p_mmmu.py
-test_npu_qwen3_5_9b_bf16_1p_gsm8k.py
-test_npu_qwen3_5_9b_bf16_1p_gpqa.py
-test_npu_qwen3_5_9b_bf16_1p_mmmu.py
-test_npu_qwen3_vl_8b_thinking_1p_mmmu.py
-test_npu_qwen3_5_27b_bf16_1p_mmmu.py
-test_npu_qwen3_30b_a3b_bf16_2p_aime.py
-test_npu_qwen3_next_80b_w8a8_2p_in6k_out1k5_bs16_aime25.py
+test_npu_keep_mm_feature_on_device.py
+报错
+  File "/sgl-workspace/sglang/python/sglang/srt/models/phi4mm.py", line 411, in get_image_feature
+    pixel_values = torch.cat([item.feature for item in items], dim=0).type(dtype)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: cat:../third_party/op-plugin/op_plugin/ops/opapi/CatKernelNpuOpApi.cpp:146 NPU function error: call aclnnCat failed, error code is 161002
+[ERROR] 2026-12-12-12:33:09 (PID:44806, Device:2, RankID:-1) ERR00100 PTA call acl api failed.
+[PID: 44806] 2026-12-12-12:33:09.455.367 AclNN_Parameter_Error(EZ1001): dim 1 of tensor 1 is [4], should be equal to tensor 0 [3].
+
+test_npu_pp_single_node_extra.py
+test_npu_rl_pause_resume_multi_tokenizer.py
+test_npu_moe_rl_weight_updates_from_disk_and_tensor.py
+test_npu_weight_loader_drop_cache.py
+test_npu_config.py
+报错
+  File "/sgl-workspace/sglang/python/sglang/srt/hardware_backend/npu/graph_runner/npu_cudagraph_backend.py", line 609, in replay_with_input_update
+    graph.replay()
+  File "/usr/local/python3.12.15/lib/python3.12/site-packages/torch_npu/npu/graphs.py", line 640, in replay
+    super().replay()
+RuntimeError: replay:../torch_npu/csrc/core/npu/NPUGraph.cpp:404 NPU function error: c10_npu::acl::AclmdlRIExecuteAsync(model_ri_, stream), error code is 207005
+[ERROR] 2026-12-12-11:25:18 (PID:39058, Device:0, RankID:-1) ERR00100 PTA call acl api failed
+[Error]: Failed to apply for memory.
+        Check the remaining storage space in the hardware environment.
+[PID: 39058] 2026-12-12-11:25:18.544.437 Insufficient_Resources(EL0006): The resources are insufficient.
+        Solution: Close applications not in use.
+TraceBack (most recent call last):
+        bind sq cq failed, model_id=28, retCode=0x7020023.[FUNC:AllocSqCqAndBindInternal][FILE:capture_model.cc][LINE:2018]
+        Build SQ/CQ failed, stream_id=107, model_id=28, retCode=0x7020023.[FUNC:PreModelExecute][FILE:capture_model.cc][LINE:472]
+        rtModelExecute execution failed, reason=driver error:resource alloc fail[FUNC:FuncErrorReason][FILE:error_message_manage.cc][LINE:76]
