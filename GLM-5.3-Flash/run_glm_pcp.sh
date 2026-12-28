@@ -151,3 +151,22 @@ for i in "${!D_IP[@]}"; do
         break
     fi
 done
+
+
+
+
+set -u
+
+ROUTER_PORT="${ROUTER_PORT:-30000}"
+PREFILL_IP="${PREFILL_IP:-141.61.81.109}"
+DECODE_IP="${DECODE_IP:-141.61.81.110}"
+SVC_PORT="${SVC_PORT:-30200}"
+BOOTSTRAP_PORT="${BOOTSTRAP_PORT:-8998}"
+
+python3 -m sglang_router.launch_router \
+  --host 0.0.0.0 \
+  --port "$ROUTER_PORT" \
+  --pd-disaggregation \
+  --policy round_robin \
+  --prefill "http://${PREFILL_IP}:${SVC_PORT}" "$BOOTSTRAP_PORT" \
+  --decode "http://${DECODE_IP}:${SVC_PORT}"
