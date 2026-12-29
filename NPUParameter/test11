@@ -13,3 +13,6 @@ sglang serve \
 --mem-fraction-static 0.8 \  
 --port 31025 \  
 --enable-deterministic-inference
+
+
+https://gitcode.com/Operations_Blue/config/blob/main/curl_key%E8%B0%83%E8%AF%95%E5%91%BD%E4%BB%A4.txt?init=initTree
