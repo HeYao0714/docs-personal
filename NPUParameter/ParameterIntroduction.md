@@ -50,26 +50,26 @@ NPU 专属 DCP 单测：
 - test_npu_dcp.py：NPU DSA+DCP metadata、packed forward、replicated Q。
 - test_npu_dcp_index_k.py：index-K pool 的 rank-local slot、prefill plan、verify 分数保持。
 
-端到端 / 精度 / PD / HiCache ：
-测试文件	模型 / 拓扑	注册
-test_dsv31_dcp8_gsm8k.py	DeepSeek-V3.1 TP8 DCP8（及 DCP4）GSM8K + max_total_num_tokens 检查 +（手动）与非 DCP logprob parity（CI 中 skip）	weekly, 8-gpu-h200
-test_glm53_dcp2.py	GLM-5.3 NVFP4 TP4 DCP2 + MTP GSM8K	nightly, 4-gpu-b200
-test_glm52_dcp4_hicache_amd.py	GLM-5.2 DCP4 + MTP + HiCache L2（含 evicted reload）	base-c, 8-gpu-amd-mi35x
-test_kimi_linear_dcp4.py	Kimi Linear CuteDSL DCP4 GSM8K、decode CG/eager、physical capacity sanity	weekly, 4-gpu-b200
-test_kimi_linear_dcp_dspark4.py	Kimi Linear DCP + DSpark static verify CUDA graph	weekly, 4-gpu-b200
-test_qwen3p5_triton_dcp.py	Qwen3.5 Triton DCP4（TP4）GSM8K	nightly 4-gpu-b200；AMD CI
-test_unified_fused_draft_dcp_smoke.py	unified memory pool + fused draft + DCP2 smoke	weekly, 4-gpu-b200
-test_kimi_linear_pd_dcp4.py	PD：DCP1 prefill → DCP4 decode（token relayout），long-context needle、decode CG/eager、spec verify on decode	weekly, 8-gpu-b200
-test_disaggregation_kimi_linear.py#L103 TestKimiLinearDCPDisaggregation	DCP 下 PD logprob parity	weekly, 4-gpu-h100
-test_kimi_linear_unified_memory_dcp_blackwell.py	unified memory + DCP>1 两条 read-index 路径	extra-b, 4-gpu-b200
-test_kimi_linear_unified_memory.py	含 TestKimiLinearUnifiedMemoryDCP	weekly, 4-gpu-h100
-test_kimi_k3_b300.py / test_kimi_k31_b300.py / test_kimi_k31_low_latency_b300.py	Kimi K3/K3.1 大规模 DCP 组合（Balanced/MegaMoE/low-latency）	nightly / extra-b, 8-gpu-b300
-test_xpu_dcp.py	XPU DCP decode/extend 与 full attention 一致；启动校验（triton backend / MLA / unshared KV heads 被拒）	extra-test-1-gpu-xpu
-test_xpu_dcp_gsm8k.py	XPU DCP GSM8K 精度	nightly XPU
-test_dcp_tp_alias_amd.py	ROCm TP8/DCP8 下 DCP 复用 TP、collectives 与参考一致（含 CUDA graph replay、QuickAllReduce 各模式）	base-c, 8-gpu-amd-mi35x
-test_elastic_scale.py	弹性扩缩容与 DCP（--dcp-size 整除固定 attn_tp）组合	extra-b, 8-gpu-h200
-test_npu_glm_5_3_w8a8_1p1d_32p_dcp_gpqa.py	NPU GLM-5.3 1P1D 32 卡 DCP GPQA 精度	NPU accuracy
-test_npu_glm_5_3_1p1d_16p_dcp_mooncake_dummy.py	NPU GLM-5.3 1P1D 16 卡 DCP + HiCache mooncake L2/L3 命中率	NPU basic function
+端到端 ：
+测试文件	
+test_dsv31_dcp8_gsm8k.py
+test_glm53_dcp2.py
+test_glm52_dcp4_hicache_amd.py
+test_kimi_linear_dcp4.py
+test_kimi_linear_dcp_dspark4.py
+test_qwen3p5_triton_dcp.py
+test_unified_fused_draft_dcp_smoke.py
+test_kimi_linear_pd_dcp4.py
+test_disaggregation_kimi_linear.py
+test_kimi_linear_unified_memory_dcp_blackwell.py
+test_kimi_linear_unified_memory.py
+test_kimi_k3_b300.py / test_kimi_k31_b300.py / test_kimi_k31_low_latency_b300.py
+test_xpu_dcp.py
+test_xpu_dcp_gsm8k.py
+test_dcp_tp_alias_amd.py
+test_elastic_scale.py
+test_npu_glm_5_3_w8a8_1p1d_32p_dcp_gpqa.py	
+test_npu_glm_5_3_1p1d_16p_dcp_mooncake_dummy.py
 
 
 
