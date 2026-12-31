@@ -16,3 +16,7 @@ sglang serve \
 
 
 https://gitcode.com/Operations_Blue/config/blob/main/curl_key%E8%B0%83%E8%AF%95%E5%91%BD%E4%BB%A4.txt?init=initTree
+
+
+ascend-gy-4bm1ft.swr-pro.myhuaweicloud.com/base_image/ascend-ci/sglang:cann9.2.0-950-ent-B092
+ascend-gy-4bm1ft.swr-pro.myhuaweicloud.com/base_image/ascend-ci/sglang:cann9.2.0-a3-ent-B092
